@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import customLogo from './assets/ikona.png';
 import {
   Wrench,
   RefreshCw,
@@ -72,86 +73,46 @@ function getAppVariant() {
 // ============================================================================
 
 const KNU_BUILDINGS = [
-  {
-    id: 'IT-5',
-    code: 'IT-5',
-    nameEn: 'IT Building 5',
-    nameKo: 'IT대학 5호관',
-    lat: 35.8881,
-    lng: 128.6113
-  },
-  {
-    id: 'IT-4',
-    code: 'IT-4',
-    nameEn: 'IT Building 4',
-    nameKo: 'IT대학 4호관',
-    lat: 35.8886,
-    lng: 128.6105
-  },
-  {
-    id: 'GP',
-    code: 'GP',
-    nameEn: 'Global Plaza',
-    nameKo: '글로벌플라자',
-    lat: 35.8920,
-    lng: 128.6111
-  },
-  {
-    id: 'CL',
-    code: 'CL',
-    nameEn: 'Central Library',
-    nameKo: '중앙도서관',
-    lat: 35.8913,
-    lng: 128.6121
-  },
-  {
-    id: 'E2',
-    code: 'E2',
-    nameEn: 'Engineering Bldg 2',
-    nameKo: '공과대학 2호관',
-    lat: 35.8872,
-    lng: 128.6094
-  },
-  {
-    id: 'E9',
-    code: 'E9',
-    nameEn: 'Engineering Bldg 9',
-    nameKo: '공과대학 9호관',
-    lat: 35.8868,
-    lng: 128.6085
-  },
-  {
-    id: 'NS1',
-    code: 'NS1',
-    nameEn: 'Natural Sciences 1',
-    nameKo: '자연과학대학 1호관',
-    lat: 35.8899,
-    lng: 128.6134
-  },
-  {
-    id: 'BH',
-    code: 'BH',
-    nameEn: 'Main Admin Bldg',
-    nameKo: '본관',
-    lat: 35.8906,
-    lng: 128.6122
-  },
-  {
-    id: 'BA',
-    code: 'BA',
-    nameEn: 'Business Admin Bldg',
-    nameKo: '경상대학',
-    lat: 35.8889,
-    lng: 128.6143
-  },
-  {
-    id: 'SU',
-    code: 'SU',
-    nameEn: 'Student Union',
-    nameKo: '복지관',
-    lat: 35.8893,
-    lng: 128.6104
-  }
+  // Central & Main Gate (정문 / 본관 / 중앙도서관)
+  { id: 'BH', code: 'BH', nameEn: 'Main Admin Bldg', nameKo: '본관', lat: 35.8906, lng: 128.6122 },
+  { id: 'CL', code: 'CL', nameEn: 'Central Library', nameKo: '중앙도서관', lat: 35.8913, lng: 128.6121 },
+  { id: 'GP', code: 'GP', nameEn: 'Global Plaza', nameKo: '글로벌플라자', lat: 35.8920, lng: 128.6111 },
+  { id: 'AUD', code: 'AUD', nameEn: 'Main Auditorium', nameKo: '대강당', lat: 35.8867, lng: 128.6130 },
+  { id: 'MUS', code: 'MUS', nameEn: 'University Museum', nameKo: '박물관', lat: 35.8874, lng: 128.6141 },
+  { id: 'SU', code: 'SU', nameEn: 'Student Union', nameKo: '복지관', lat: 35.8893, lng: 128.6104 },
+
+  // IT & Engineering (IT대학 / 공과대학)
+  { id: 'IT-1', code: 'IT-1', nameEn: 'IT Building 1', nameKo: 'IT대학 1호관', lat: 35.8882, lng: 128.6092 },
+  { id: 'IT-2', code: 'IT-2', nameEn: 'IT Building 2', nameKo: 'IT대학 2호관', lat: 35.8877, lng: 128.6122 },
+  { id: 'IT-3', code: 'IT-3', nameEn: 'IT Building 3', nameKo: 'IT대학 3호관', lat: 35.8875, lng: 128.6106 },
+  { id: 'IT-4', code: 'IT-4', nameEn: 'IT Building 4', nameKo: 'IT대학 4호관', lat: 35.8886, lng: 128.6105 },
+  { id: 'IT-5', code: 'IT-5', nameEn: 'IT Building 5', nameKo: 'IT대학 5호관', lat: 35.8881, lng: 128.6113 },
+  { id: 'E1', code: 'E1', nameEn: 'Engineering Bldg 1', nameKo: '공과대학 1호관', lat: 35.8863, lng: 128.6113 },
+  { id: 'E2', code: 'E2', nameEn: 'Engineering Bldg 2', nameKo: '공과대학 2호관', lat: 35.8872, lng: 128.6094 },
+  { id: 'E3', code: 'E3', nameEn: 'Engineering Bldg 3', nameKo: '공과대학 3호관', lat: 35.8865, lng: 128.6102 },
+  { id: 'E9', code: 'E9', nameEn: 'Engineering Bldg 9', nameKo: '공과대학 9호관', lat: 35.8868, lng: 128.6085 },
+  { id: 'E12', code: 'E12', nameEn: 'Engineering Bldg 12', nameKo: '공과대학 12호관', lat: 35.8861, lng: 128.6091 },
+
+  // Natural Sciences, Business & Law (자연대 / 경상대 / 법학관)
+  { id: 'NS1', code: 'NS1', nameEn: 'Natural Sciences 1', nameKo: '자연과학대학 1호관', lat: 35.8899, lng: 128.6134 },
+  { id: 'NS2', code: 'NS2', nameEn: 'Natural Sciences 2', nameKo: '자연과학대학 2호관', lat: 35.8908, lng: 128.6142 },
+  { id: 'BA', code: 'BA', nameEn: 'Business Admin Bldg', nameKo: '경상대학', lat: 35.8889, lng: 128.6143 },
+  { id: 'LAW', code: 'LAW', nameEn: 'Law School', nameKo: '법학전문대학원', lat: 35.8877, lng: 128.6152 },
+  { id: 'PHM', code: 'PHM', nameEn: 'College of Pharmacy', nameKo: '약학대학', lat: 35.8916, lng: 128.6137 },
+
+  // West Campus: Humanities, Social Sciences, Education, Arts, Agriculture (서문 방면)
+  { id: 'HUM', code: 'HUM', nameEn: 'Humanities Bldg', nameKo: '인문대학', lat: 35.8895, lng: 128.6083 },
+  { id: 'SOC', code: 'SOC', nameEn: 'Social Sciences Bldg', nameKo: '사회과학대학', lat: 35.8883, lng: 128.6075 },
+  { id: 'EDU', code: 'EDU', nameEn: 'Teachers College', nameKo: '사범대학', lat: 35.8904, lng: 128.6092 },
+  { id: 'ART', code: 'ART', nameEn: 'College of Arts', nameKo: '예술대학', lat: 35.8892, lng: 128.6062 },
+  { id: 'AG1', code: 'AG1', nameEn: 'Agriculture Bldg 1', nameKo: '농업생명과학대학 1호관', lat: 35.8913, lng: 128.6085 },
+  { id: 'AG2', code: 'AG2', nameEn: 'Agriculture Bldg 2', nameKo: '농업생명과학대학 2호관', lat: 35.8918, lng: 128.6072 },
+
+  // North Gate & Dormitories (북문 / 체육관 / 첨성관)
+  { id: 'GYM', code: 'GYM', nameEn: 'University Gymnasium', nameKo: '체육관', lat: 35.8926, lng: 128.6095 },
+  { id: 'NGI', code: 'NGI', nameEn: 'Industry-Academic Bldg', nameKo: '산학협력관 (북문)', lat: 35.8929, lng: 128.6118 },
+  { id: 'DORM-C', code: 'CSG', nameEn: 'Cheomseong-gwan Dorms', nameKo: '첨성관 기숙사', lat: 35.8936, lng: 128.6148 },
+  { id: 'DORM-J', code: 'JNR', nameEn: 'Jinri / Hyangto Dorms', nameKo: '진리관·향토관', lat: 35.8924, lng: 128.6156 }
 ];
 
 const CATEGORIES = [
@@ -599,61 +560,192 @@ function RoleBadge({ role }) {
 /**
  * Compact interactive SVG mini-map of the 10 KNU Daegu campus buildings.
  */
-function CampusMiniMap({ userCoords, selectedBuildingId, nearestIds, onSelectBuilding }) {
-  const MIN_LAT = 35.8860;
-  const MAX_LAT = 35.8928;
-  const MIN_LNG = 128.6078;
-  const MAX_LNG = 128.6150;
-  const WIDTH = 360;
-  const HEIGHT = 156;
+function CampusMiniMap({
+  userCoords,
+  locationFocusTick,
+  selectedBuildingId,
+  nearestIds,
+  onSelectBuilding
+}) {
+  // Full KNU Daegu campus bounds
+  const MIN_LAT = 35.8842;
+  const MAX_LAT = 35.8948;
+  const MIN_LNG = 128.6050;
+  const MAX_LNG = 128.6168;
+
+  // Viewport size kept identical to preserve the original comfortable zoom scale
+  const VIEW_WIDTH = 360;
+  const VIEW_HEIGHT = 156;
+
+  // World canvas scaled proportionally to preserve exact 1:1 pixel scale
+  const WORLD_WIDTH = 590;
+  const WORLD_HEIGHT = 243;
 
   const project = useCallback((lat, lng) => {
     const xRatio = (lng - MIN_LNG) / (MAX_LNG - MIN_LNG);
     const yRatio = 1 - (lat - MIN_LAT) / (MAX_LAT - MIN_LAT);
     return {
-      x: Math.max(20, Math.min(WIDTH - 20, xRatio * WIDTH)),
-      y: Math.max(18, Math.min(HEIGHT - 20, yRatio * HEIGHT))
+      x: Math.max(24, Math.min(WORLD_WIDTH - 24, xRatio * WORLD_WIDTH)),
+      y: Math.max(20, Math.min(WORLD_HEIGHT - 22, yRatio * WORLD_HEIGHT))
     };
   }, []);
 
+  const clampCamera = useCallback((cx, cy) => {
+    return {
+      x: Math.max(0, Math.min(WORLD_WIDTH - VIEW_WIDTH, cx)),
+      y: Math.max(0, Math.min(WORLD_HEIGHT - VIEW_HEIGHT, cy))
+    };
+  }, []);
+
+  // Default camera centered on the central campus core
+  const [camera, setCamera] = useState(() => {
+    const center = project(35.8895, 128.6112);
+    return clampCamera(center.x - VIEW_WIDTH / 2, center.y - VIEW_HEIGHT / 2);
+  });
+
+  // Center on user GPS coordinates whenever "Use Current Location" is triggered
+  useEffect(() => {
+    if (!userCoords) return;
+    const pt = project(userCoords.lat, userCoords.lng);
+    setCamera(clampCamera(pt.x - VIEW_WIDTH / 2, pt.y - VIEW_HEIGHT / 2));
+  }, [userCoords, locationFocusTick, project, clampCamera]);
+
+  // Center on selected building when chosen from the dropdown
+  useEffect(() => {
+    if (!selectedBuildingId) return;
+    const b = KNU_BUILDINGS.find((item) => item.id === selectedBuildingId);
+    if (!b) return;
+    const pt = project(b.lat, b.lng);
+    setCamera(clampCamera(pt.x - VIEW_WIDTH / 2, pt.y - VIEW_HEIGHT / 2));
+  }, [selectedBuildingId, project, clampCamera]);
+
+  // Touch & mouse drag panning across the full campus
+  const svgRef = useRef(null);
+  const dragStateRef = useRef({
+    active: false,
+    moved: false,
+    startX: 0,
+    startY: 0,
+    camX: 0,
+    camY: 0
+  });
+
+  const handlePointerDown = (e) => {
+    dragStateRef.current = {
+      active: true,
+      moved: false,
+      startX: e.clientX,
+      startY: e.clientY,
+      camX: camera.x,
+      camY: camera.y
+    };
+  };
+
+  const handlePointerMove = (e) => {
+    if (!dragStateRef.current.active || !svgRef.current) return;
+    const dxPx = e.clientX - dragStateRef.current.startX;
+    const dyPx = e.clientY - dragStateRef.current.startY;
+    if (Math.abs(dxPx) > 4 || Math.abs(dyPx) > 4) {
+      dragStateRef.current.moved = true;
+    }
+    const rect = svgRef.current.getBoundingClientRect();
+    const scaleX = VIEW_WIDTH / (rect.width || VIEW_WIDTH);
+    const scaleY = VIEW_HEIGHT / (rect.height || VIEW_HEIGHT);
+    setCamera(
+      clampCamera(
+        dragStateRef.current.camX - dxPx * scaleX,
+        dragStateRef.current.camY - dyPx * scaleY
+      )
+    );
+  };
+
+  const handlePointerUp = () => {
+    dragStateRef.current.active = false;
+  };
+
   const userPt = userCoords ? project(userCoords.lat, userCoords.lng) : null;
+  const selectedBldg = KNU_BUILDINGS.find((b) => b.id === selectedBuildingId) || null;
 
   return (
     <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-      <div className="absolute top-2 left-2 z-10 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md border border-slate-200/80 shadow-xs text-[10px] font-semibold text-slate-700 flex items-center gap-1">
+      <div className="absolute top-2 left-2 z-10 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md border border-slate-200/80 shadow-xs text-[10px] font-semibold text-slate-700 flex items-center gap-1 pointer-events-none">
         <MapPin className="w-3 h-3 text-[#C8102E]" />
-        KNU Daegu Campus
+        {selectedBldg ? `${selectedBldg.nameEn} (${selectedBldg.nameKo})` : 'KNU Daegu Campus'}
       </div>
 
       <svg
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        className="w-full h-[148px] block select-none"
+        ref={svgRef}
+        viewBox={`${camera.x} ${camera.y} ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className="w-full h-[148px] block select-none touch-none cursor-grab active:cursor-grabbing"
         role="img"
-        aria-label="KNU Daegu Campus Building Map"
+        aria-label="KNU Daegu Full Campus Building Map"
       >
-        <rect width={WIDTH} height={HEIGHT} fill="#F1F5F9" />
-        {/* Subtle campus green spaces */}
-        <ellipse cx="185" cy="74" rx="76" ry="38" fill="#E2F2E5" />
-        <ellipse cx="86" cy="118" rx="46" ry="24" fill="#E6F4E8" />
-        <ellipse cx="294" cy="92" rx="42" ry="28" fill="#E6F4E8" />
+        <rect width={WORLD_WIDTH} height={WORLD_HEIGHT} fill="#F1F5F9" />
 
-        {/* Campus roads */}
+        {/* Campus green zones & Ilcheongdam pond */}
+        <ellipse cx="315" cy="128" rx="115" ry="52" fill="#E2F2E5" />
+        <ellipse cx="145" cy="175" rx="78" ry="42" fill="#E6F4E8" />
+        <ellipse cx="475" cy="135" rx="72" ry="48" fill="#E6F4E8" />
+        <ellipse cx="352" cy="132" rx="16" ry="9" fill="#BAE6FD" stroke="#7DD3FC" strokeWidth="1" />
+
+        {/* Campus main road network */}
         <path
-          d="M0 30 Q160 22 360 36"
+          d="M20 55 Q280 42 570 68"
           fill="none"
           stroke="#FFFFFF"
           strokeWidth="8"
           strokeLinecap="round"
         />
         <path
-          d="M28 148 Q128 106 184 82 T342 112"
+          d="M45 215 Q210 165 315 130 T550 185"
           fill="none"
           stroke="#FFFFFF"
-          strokeWidth="6"
+          strokeWidth="7"
           strokeLinecap="round"
         />
-        <path d="M166 16 L172 152" fill="none" stroke="#FFFFFF" strokeWidth="5.5" />
+        <path
+          d="M295 25 L310 225"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="6.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M170 40 L185 215"
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="5.5"
+          strokeLinecap="round"
+        />
 
+        {/* Campus gates */}
+        {[
+          { label: 'North Gate', lat: 35.8933, lng: 128.6113 },
+          { label: 'Main Gate', lat: 35.8851, lng: 128.6147 },
+          { label: 'West Gate', lat: 35.8888, lng: 128.6056 }
+        ].map((g) => {
+          const gp = project(g.lat, g.lng);
+          return (
+            <text
+              key={g.label}
+              x={gp.x}
+              y={gp.y}
+              textAnchor="middle"
+              fill="#64748B"
+              fontSize="7"
+              fontWeight="700"
+              fontFamily="sans-serif"
+            >
+              {g.label}
+            </text>
+          );
+        })}
+
+        {/* All KNU buildings with labels */}
         {KNU_BUILDINGS.map((b) => {
           const pt = project(b.lat, b.lng);
           const isSelected = b.id === selectedBuildingId;
@@ -661,9 +753,14 @@ function CampusMiniMap({ userCoords, selectedBuildingId, nearestIds, onSelectBui
           return (
             <g
               key={b.id}
-              onClick={() => onSelectBuilding(b.id)}
+              onClick={() => {
+                if (!dragStateRef.current.moved) {
+                  onSelectBuilding(b.id);
+                }
+              }}
               className="cursor-pointer"
             >
+              <title>{`${b.nameEn} (${b.nameKo})`}</title>
               {isSelected && (
                 <circle cx={pt.x} cy={pt.y} r="13" fill="#C8102E" opacity="0.16" />
               )}
@@ -695,6 +792,7 @@ function CampusMiniMap({ userCoords, selectedBuildingId, nearestIds, onSelectBui
           );
         })}
 
+        {/* Live GPS User Marker */}
         {userPt && (
           <g>
             <circle cx={userPt.x} cy={userPt.y} r="11" fill="#2563EB" opacity="0.2">
@@ -729,7 +827,7 @@ function CampusMiniMap({ userCoords, selectedBuildingId, nearestIds, onSelectBui
             </span>
           )}
         </div>
-        <span>Tap any pin</span>
+        <span>Drag to pan · Tap pin</span>
       </div>
     </div>
   );
@@ -1209,6 +1307,7 @@ export default function KnuFixItApp() {
 
   // --- Real GPS State (Default v2 Mode) ---
   const [userCoords, setUserCoords] = useState(null);
+  const [locationFocusTick, setLocationFocusTick] = useState(0);
   const [gpsLoading, setGpsLoading] = useState(false);
   const [gpsNotice, setGpsNotice] = useState('');
   const manualBuildingSelectRef = useRef(null);
@@ -1697,6 +1796,7 @@ export default function KnuFixItApp() {
           lng: position.coords.longitude
         };
         setUserCoords(coords);
+        setLocationFocusTick((n) => n + 1); 
         setGpsLoading(false);
 
         const ranked = KNU_BUILDINGS.map((b) => ({
@@ -2139,8 +2239,12 @@ export default function KnuFixItApp() {
             }}
             className="flex items-center gap-2.5 text-left min-h-[44px]"
           >
-            <div className="w-9 h-9 rounded-xl bg-[#C8102E] flex items-center justify-center shadow-sm shadow-red-700/20 shrink-0">
-              <Wrench className="w-4 h-4 text-white" />
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center shadow-sm shadow-red-700/20 shrink-0 overflow-hidden">
+              <img
+              src={customLogo}
+              alt="KNU FixIt Logo"
+              className="w-full h-full object-cover"
+              />
             </div>
             <div className="leading-tight">
               <div className="text-[15px] font-extrabold tracking-tight text-slate-900">
@@ -2373,6 +2477,7 @@ export default function KnuFixItApp() {
                       <>
                         <CampusMiniMap
                           userCoords={userCoords}
+                          locationFocusTick={locationFocusTick}
                           selectedBuildingId={selectedBuildingId}
                           nearestIds={nearestBuildings.map((b) => b.id)}
                           onSelectBuilding={(bId) => {
