@@ -768,7 +768,7 @@ function CampusMiniMap({
   const selectedBldg = KNU_BUILDINGS.find((b) => b.id === selectedBuildingId) || null;
 
   return (
-    <div className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+    <div className="relative z-0 isolate rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
       <div className="absolute top-2 left-2 z-[500] max-w-[75%] bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md border border-slate-200/80 shadow-xs text-[10px] font-semibold text-slate-700 flex items-center gap-1 pointer-events-none truncate">
         <MapPin className="w-3 h-3 text-[#C8102E] shrink-0" />
         <span className="truncate">
